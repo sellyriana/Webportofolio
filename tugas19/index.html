@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .kotak {
+            width: 300px;
+            height: 300px;
+            background-color: chocolate;
+        }
+    </style>
+</head>
+<body>
+    <div class="kotak"></div>
+    <button class="btnKotak">Button Kotak</button>
+
+    <!--sample paragraf-->
+    <!--<div>
+        <p id="test">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Repellendus assumenda harum in totam alias voluptatem illo doloribus quaerat, possimus pariatur autem deleniti soluta, nisi laborum molestias, placeat sint. Rerum.</p>
+
+        <p id="test1">lorem ipsum - 30</p>
+    </div>-->
+
+    <script>
+        //document
+        $(document).ready(function(){
+
+            //hide
+            // $(".btnKotak").click(function(){
+            //     $(".kotak").hide();
+            // });
+
+            //show
+            $(".kotak").hide();
+            $(".btnKotak").click(function(){
+                $(".kotak").show();
+            });
+
+            //toggle
+            $(".btnKotak").dblclick(function(){
+                $(".kotak").toggle(1000);
+            });
+
+            //mouseenter
+            $(".kotak").mouseenter(function(){
+                $(this).css("background-color", "yellow");
+            });
+
+            //mouseleave
+            $(".kotak").mouseleave(function(){
+                $(this).css("background-color", "red");
+            });
+
+        });
+
+        //js
+        //document.getElementById("test").style.backgroundColor = "red";
+
+        //var paragraf = document.createElement("p");
+        //paragraf.innerHTML = "ini paragraf dibuat dengan javascript";
+        //document.getElementById("test").after(paragraf);
+
+        //jquery
+        //$("#test1").css("background-color", "blue");
+
+        //$("#test1").after("<p>ini paragraf ditulis dengan javascript juga</p>");
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Praktikum jQuery</title>
+
+    <!-- Library jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial;
+        background-color: #f2f2f2;
+        text-align: center;
+      }
+
+      h1 {
+        color: blue;
+        cursor: pointer;
+      }
+
+      .kotak {
+        background-color: white;
+        width: 200px;
+        padding: 20px;
+        margin: 20px auto;
+        border: 1px solid black;
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 id="judul">Belajar jQuery</h1>
+
+    <p id="deskripsi">Ini adalah contoh website sederhana.</p>
+
+    <button id="ubah">Ubah Judul</button>
+    <button id="sembunyi">Sembunyikan</button>
+    <button id="tampil">Tampilkan</button>
+
+    <br />
+
+    <!-- 4. Tambah button sembunyikan & tampilkan kotak -->
+    <button id="sembunyi-kotak">Sembunyikan Kotak</button>
+    <button id="tampil-kotak">Tampilkan Kotak</button>
+
+    <hr />
+
+    <div class="kotak">
+      <h3>Kotak 1</h3>
+      <p>Belajar HTML</p>
+    </div>
+
+    <div class="kotak">
+      <h3>Kotak 2</h3>
+      <p>Belajar CSS</p>
+    </div>
+
+    <div class="kotak">
+      <h3>Kotak 3</h3>
+      <p>Belajar JavaScript</p>
+    </div>
+
+    <hr />
+
+    <input type="text" id="nama" placeholder="Masukkan nama" />
+
+    <p id="hasil"></p>
+
+    <script>
+      // Menunggu halaman selesai dimuat
+      $(document).ready(function () {
+        // 1 & 2. Mengubah judul dan tulisan button saat tombol diklik
+        $("#ubah").click(function () {
+          $("#judul").text("Selamat datang di website JQuery");
+          $(this).text("Judul diubah");
+        });
+
+        // Menyembunyikan deskripsi
+        $("#sembunyi").click(function () {
+          $("#deskripsi").hide();
+        });
+
+        // Menampilkan deskripsi
+        $("#tampil").click(function () {
+          $("#deskripsi").show();
+        });
+
+        // 4. Menyembunyikan dan menampilkan kotak
+        $("#sembunyi-kotak").click(function () {
+          $(".kotak").hide();
+        });
+
+        $("#tampil-kotak").click(function () {
+          $(".kotak").show();
+        });
+
+        // 3. Mengubah warna kotak menjadi pink saat mouse masuk
+        $(".kotak").mouseenter(function () {
+          $(this).css("background-color", "pink");
+        });
+
+        // Mengembalikan warna saat mouse keluar
+        $(".kotak").mouseleave(function () {
+          $(this).css("background-color", "white");
+        });
+
+        // 5. Mengubah output input menjadi "Selamat datang + nama"
+        $("#nama").blur(function () {
+          var nama = $(this).val();
+          $("#hasil").text("Selamat datang " + nama);
+        });
+
+        // 6. Event baru bebas: mengubah warna judul saat diklik dua kali (dblclick)
+        $("#judul").dblclick(function () {
+          $(this).css("color", "green");
+        });
+      });
+    </script>
+  </body>
+</html>
